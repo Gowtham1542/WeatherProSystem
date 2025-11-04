@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather Pro — Top Level</title>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Weather Pro</h1>
+        <p class="tag">Accurate • Visual • Pro</p>
+      </div>
+
+      <div class="controls">
+        <button id="locBtn" title="Use my location">📍</button>
+        <button id="voiceBtn" title="Voice search">🎙️</button>
+        <input id="cityInput" placeholder="Search city (e.g. Mumbai)" />
+        <button id="searchBtn">Search</button>
+
+        <div class="toggles">
+          <button id="unitToggle">°C</button>
+          
+          <button id="themeToggle" title="Toggle theme">🌙</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+
+      <section class="panel current-panel">
+        <div id="alertBanner" class="alert" style="display:none"></div>
+
+        <div class="current-top">
+          <div class="meta">
+            <h2 id="place">—</h2>
+            <div id="timeLocal" class="muted"></div>
+            <div id="desc" class="desc muted"></div>
+          </div>
+
+          <div class="temp-block">
+            <div id="iconLarge" class="icon">☀️</div>
+            <div class="temps">
+              <div id="tempLarge" class="temp">--°</div>
+              <div class="sub">
+                <span id="feels">Feels: --°</span>
+                <span id="minmax">Min --° / Max --°</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat">💧 <b id="humidity">--%</b><div class="muted">Humidity</div></div>
+          <div class="stat">🌬️ <b id="wind">-- m/s</b><div class="muted">Wind</div></div>
+          <div class="stat">🔽 <b id="pressure">-- hPa</b><div class="muted">Pressure</div></div>
+          <div class="stat">🌅 <b id="sunrise">--:--</b><div class="muted">Sunrise</div></div>
+          <div class="stat">🌇 <b id="sunset">--:--</b><div class="muted">Sunset</div></div>
+          <div class="stat">🌕 <b id="moonphase">--</b><div class="muted">Moon</div></div>
+        </div>
+
+        <div class="fav-row">
+          <div id="favList" class="favorites"></div>
+          <button id="saveFav" class="save-btn">☆ Save City</button>
+        </div>
+      </section>
+
+      <section class="panel map-panel">
+        <h3>Interactive Map</h3>
+        <div id="map" style="height:300px;border-radius:12px;overflow:hidden"></div>
+      </section>
+
+      <section class="panel forecast-panel">
+        <h3>5-Day Forecast</h3>
+        <div id="forecastCards" class="forecast-cards"></div>
+      </section>
+
+      <section class="panel chart-panel">
+        <h3>Temperature Trend</h3>
+        <canvas id="tempChart" height="140"></canvas>
+      </section>
+
+      <section class="panel extra-panel">
+        <h3>Extras</h3>
+        <div class="extra-list">
+          <div>Timezone: <span id="tz">--</span></div>
+          <div>Coordinates: <span id="coords">--</span></div>
+          <div id="alertsExtra"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>Built with OpenWeatherMap • Map by Leaflet • Chart by Chart.js</small>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
